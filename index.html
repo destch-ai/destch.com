@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>DESTCH</title>
+  <meta content="We design, develop and deploy customised technologies in AI, IoT, embedded systems, PCB design and 3D printing. Based in Bengaluru, India." name="description">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://destch.com/">
+  <meta property="og:title" content="DESTCH">
+  <meta property="og:description" content="We design, develop and deploy customised technologies in AI, IoT, embedded systems, PCB design and 3D printing. Based in Bengaluru, India.">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Roboto:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: BizLand - v3.10.0
+  * Template URL: https://bootstrapmade.com/bizland-bootstrap-business-template/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  <style>
+    .work-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+    .work-tabs button { border: 1px solid #e0e0e0; background: #fff; color: #444; font-size: 14px; font-weight: 600; border-radius: 50px; padding: 8px 22px; transition: 0.3s; }
+    .work-tabs button:hover { border-color: #ff6b00; color: #ff6b00; }
+    .work-tabs button.active { background: #ff6b00; border-color: #ff6b00; color: #0b1f3a; }
+    .work-card { position: relative; height: 380px; border-radius: 14px; overflow: hidden; background: #0b1f3a; }
+    .work-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .work-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 22, 44, 0.95) 0%, rgba(8, 22, 44, 0.78) 34%, rgba(8, 22, 44, 0.05) 72%); }
+    .work-card:hover > img { transform: scale(1.06); }
+    .work-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px; z-index: 2; color: #fff; }
+    .work-text span { display: inline-block; font-size: 12px; font-weight: 600; background: #ff6b00; color: #0b1f3a; border-radius: 50px; padding: 4px 14px; margin-bottom: 12px; }
+    .work-text h4 { font-size: 24px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .work-text p { font-size: 14px; line-height: 22px; margin: 0; max-width: 480px; color: #dde4f5; }
+    @media (max-width: 767px) { .work-card { height: 340px; } .work-text { padding: 20px; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Top Bar ======= -->
+  <section id="topbar" class="d-flex align-items-center">
+    <!-- <div class="container d-flex justify-content-center justify-content-md-between">
+      <div class="contact-info d-flex align-items-center">
+        <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contact@example.com">contact@example.com</a></i>
+        <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
+      </div>
+      <div class="social-links d-none d-md-flex align-items-center">
+        <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></i></a>
+      </div>
+    </div> -->
+  </section>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+
+      
+      <h1 class="logo"><a href="index.html">DESTCH<span></span></a></h1>
+      <style>
+        #header .tools { position: relative; margin: 4px auto 0 34px; font-family: "Poppins", sans-serif; }
+        #header .tools summary { list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; line-height: 1; color: #ff8a3a; white-space: nowrap; padding: 12px 0; }
+        #header .tools summary::-webkit-details-marker { display: none; }
+        #header .tools summary i { font-size: 12px; margin-left: 4px; }
+        #header .tools summary:hover, #header .tools[open] summary { color: #fff; }
+        #header .tools div { position: absolute; top: 100%; left: -16px; min-width: 230px; background: #fff; border-radius: 8px; padding: 8px; box-shadow: 0 10px 30px rgba(7, 20, 39, 0.35); z-index: 999; }
+        #header .tools div a { display: block; padding: 10px 12px; border-radius: 6px; color: #0b1f3a; font-size: 15px; font-weight: 600; line-height: 1.3; }
+        #header .tools div a:hover { background: #fff1e6; }
+        #header .tools div small { display: block; font-family: "Open Sans", sans-serif; font-weight: 400; font-size: 13px; color: #53617a; }
+        @media (max-width: 991px) { #header .tools { margin-left: 20px; } #header .tools summary { font-size: 15px; } }
+        #header .tool-row { display: flex; margin: 4px auto 0 22px; font-family: "Poppins", sans-serif; }
+        #header .tool-row a { font-size: 15px; font-weight: 600; line-height: 1; color: #ff8a3a; white-space: nowrap; padding: 0 14px; border-left: 1px solid rgba(255, 255, 255, 0.3); }
+        #header .tool-row a:first-child { border-left: 0; }
+        #header .tool-row a:hover { color: #fff; }
+        @media (max-width: 1199px) { #header .tool-row { margin-left: 8px; } #header .tool-row a { font-size: 14px; padding: 0 9px; } }
+        @media (min-width: 992px) { #header .tools { display: none; } }
+        @media (max-width: 991px) { #header .tool-row { display: none; } }
+      </style>
+      <div class="tool-row">
+        <a href="circuit-maker/">Circuit Maker</a>
+        <a href="tools/stl-viewer.html">STL Viewer</a>
+        <a href="tools/gerber-viewer.html">Gerber Viewer</a>
+      </div>
+      <details class="tools">
+        <summary>Free Tools<i class="bi bi-chevron-down"></i></summary>
+        <div>
+          <a href="circuit-maker/">Circuit Maker<small>Draw a circuit</small></a>
+          <a href="tools/stl-viewer.html">STL Viewer<small>Open a 3D print file</small></a>
+          <a href="tools/gerber-viewer.html">Gerber Viewer<small>Open a PCB file</small></a>
+        </div>
+      </details>
+      <script>
+        // Close the tools list when you press outside of it
+        document.addEventListener('click', e => { const t = document.querySelector('#header .tools'); if (!t.contains(e.target)) t.open = false; });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('#header .tools').open = false; });
+      </script>
+      <!-- Uncomment below if you prefer to use an image logo --> 
+   <!--    <a href="index.html" class="logo"><img src="assets/img/logo.png" alt=""></a>    changes done by me --> 
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
+          <li><a class="nav-link scrollto" href="#services">Services</a></li>
+          <li><a class="nav-link scrollto " href="#portfolio">Portfolio</a></li>
+          <li><a class="nav-link scrollto" href="#about">About</a></li>
+
+          <!-- <li><a class="nav-link scrollto" href="#team">Team</a></li> -->
+          <!-- <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="#">Drop Down 1</a></li>
+              <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a>
+                <ul>
+                  <li><a href="#">Deep Drop Down 1</a></li>
+                  <li><a href="#">Deep Drop Down 2</a></li>
+                  <li><a href="#">Deep Drop Down 3</a></li>
+                  <li><a href="#">Deep Drop Down 4</a></li>
+                  <li><a href="#">Deep Drop Down 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Drop Down 2</a></li>
+              <li><a href="#">Drop Down 3</a></li>
+              <li><a href="#">Drop Down 4</a></li>
+            </ul>
+          </li> -->
+          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center">
+    <div class="container" data-aos="zoom-out" data-aos-delay="100">
+      <h1>Welcome to <span>DESTCH</span></h1>
+      <h2>Fusing Design and Technology.</h2>
+      <div class="d-flex">
+        <a href="#contact" class="btn-get-started scrollto">Get Started</a>
+        <a href="https://youtu.be/QFnybYXO3Sk" class="glightbox btn-watch-video"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>
+      </div>
+    </div>
+  </section><!-- End Hero -->
+
+  <main id="main">
+
+    <!-- ======= Services Section ======= -->
+    <section id="services" class="services">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>Services</h2>
+          <h3>What We <span>Do</span></h3>
+          <p>We design, develop and deploy customised technologies.</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+            <div class="icon-box w-100">
+              <div class="icon"><i class="bx bx-broadcast"></i></div>
+              <h4><a class="scrollto" href="#contact">IoT / IIoT Devices</a></h4>
+              <p>Connected devices for the field and the factory that sense, track and send data in real time.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0" data-aos="zoom-in" data-aos-delay="200">
+            <div class="icon-box w-100">
+              <div class="icon"><i class="bx bx-brain"></i></div>
+              <h4><a class="scrollto" href="#contact">Edge AI Devices</a></h4>
+              <p>Smart devices that run AI on the device itself, to detect, alert and respond without relying on the cloud.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0" data-aos="zoom-in" data-aos-delay="300">
+            <div class="icon-box w-100">
+              <div class="icon"><i class="bx bx-chip"></i></div>
+              <h4><a class="scrollto" href="#contact">Electronics &amp; PCB Design</a></h4>
+              <p>Circuit and PCB design, from simple microcontroller boards to complex SoC hardware.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4" data-aos="zoom-in" data-aos-delay="100">
+            <div class="icon-box w-100">
+              <div class="icon"><i class="bx bx-code-alt"></i></div>
+              <h4><a class="scrollto" href="#contact">Embedded Firmware</a></h4>
+              <p>The software inside your device, written to read sensors, save power and stay connected.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4" data-aos="zoom-in" data-aos-delay="200">
+            <div class="icon-box w-100">
+              <div class="icon"><i class="bx bx-cube-alt"></i></div>
+              <h4><a class="scrollto" href="#contact">3D Design &amp; Enclosures</a></h4>
+              <p>CAD models and custom enclosures that fit your electronics and suit where the product will be used.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4" data-aos="zoom-in" data-aos-delay="300">
+            <div class="icon-box w-100">
+              <div class="icon"><i class="bx bx-rocket"></i></div>
+              <h4><a class="scrollto" href="#contact">Proof of Concept (PoC) Development</a></h4>
+              <p>We build a first working version, so you can prove your idea before you invest more.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Services Section -->
+
+
+   
+
+        <!-- ======= Portfolio Section ======= -->
+    <section id="portfolio" class="portfolio">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>Portfolio</h2>
+          <h3>Our <span>Work</span></h3>
+          <p>Designing solutions that bring your vision to life.</p>
+        </div>
+
+        <div class="work-tabs" role="group" aria-label="Filter projects">
+          <button type="button" class="active" data-tab="all">All</button>
+          <button type="button" data-tab="ai">Artificial Intelligence</button>
+          <button type="button" data-tab="iot">Internet of Things</button>
+          <button type="button" data-tab="cad">CAD</button>
+          <button type="button" data-tab="print">3D Printing</button>
+          <button type="button" data-tab="pcb">PCB Designing</button>
+          <button type="button" data-tab="embedded">Embedded Systems</button>
+        </div>
+
+        <div class="row gy-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="work-item col-md-7" data-size="7" data-tabs="iot">
+            <div class="work-card">
+              <img src="assets/img/portfolio/portfolio-9.jpg" alt="IoT Project">
+              <div class="work-text">
+                <span>IoT</span>
+                <h4>IoT Project</h4>
+                <p>Real-time monitoring and control for the agriculture sector, helping our client streamline operations and increase efficiency.</p>
+              </div>
+            </div>
+          </div>
+          <div class="work-item col-md-5" data-size="5" data-tabs="pcb">
+            <div class="work-card">
+              <img src="assets/img/portfolio/portfolio-5.jpg" alt="PCB Designing">
+              <div class="work-text">
+                <span>PCB</span>
+                <h4>PCB Designing</h4>
+                <p>Gerber files for a GSM-GPS product, designed for signal integrity and stability.</p>
+              </div>
+            </div>
+          </div>
+          <div class="work-item col-md-5" data-size="5" data-tabs="cad print">
+            <div class="work-card">
+              <img src="assets/img/portfolio/portfolio-4.jpg" alt="Additive Manufacturing">
+              <div class="work-text">
+                <span>CAD</span>
+                <h4>Additive Manufacturing</h4>
+                <p>A small, lightweight IoT enclosure, designed to IP65 against dust and water.</p>
+              </div>
+            </div>
+          </div>
+          <div class="work-item col-md-7" data-size="7" data-tabs="embedded">
+            <div class="work-card">
+              <img src="assets/img/portfolio/portfolio-1.jpg" alt="Early Stage Tech">
+              <div class="work-text">
+                <span>Embedded</span>
+                <h4>Early Stage Tech</h4>
+                <p>A prototype that monitors pulse oximetry and heart rate, using a PPG bio-sensor and an Espressif-based MCU.</p>
+              </div>
+            </div>
+          </div>
+          <div class="work-item col-md-12" data-size="12" data-tabs="ai embedded">
+            <div class="work-card">
+              <img src="assets/img/portfolio/ai-edge-device.jpg" alt="Edge AI Development" style="object-position: 50% 28%;">
+              <div class="work-text">
+                <span>AI</span>
+                <h4>Edge AI Development</h4>
+                <p>An interactive AI device for STEM learning students, running on an NVIDIA Jetson board.</p>
+              </div>
+            </div>
+          </div>
+          <div class="work-item col-md-7" data-size="7" data-tabs="embedded">
+            <div class="work-card">
+              <img src="assets/img/portfolio/portfolio-2.jpg" alt="Electronic Module">
+              <div class="work-text">
+                <span>Embedded</span>
+                <h4>Electronic Module</h4>
+                <p>A compact module with plug-in sensor boards for temperature, humidity and air quality.</p>
+              </div>
+            </div>
+          </div>
+          <div class="work-item col-md-5" data-size="5" data-tabs="print">
+            <div class="work-card">
+              <img src="assets/img/portfolio/portfolio-7.jpg" alt="Rapid Prototyping">
+              <div class="work-text">
+                <span>3D Printing</span>
+                <h4>Rapid Prototyping</h4>
+                <p>3D printed parts and prototypes, to test shape and fit before production.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-muted small mt-3 mb-0">Some images are for illustration.</p>
+
+      </div>
+    </section><!-- End Portfolio Section -->
+
+
+
+    <!-- ======= Skills Section ======= -->
+    <!-- <section id="skills" class="skills">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row skills-content">
+
+          <div class="col-lg-6">
+
+            <div class="progress">
+              <span class="skill">HTML <i class="val">100%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">CSS <i class="val">90%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">JavaScript <i class="val">75%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+
+            <div class="progress">
+              <span class="skill">PHP <i class="val">80%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">WordPress/CMS <i class="val">90%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">Photoshop <i class="val">55%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section> -->
+    <!-- End Skills Section -->
+
+    
+
+
+
+
+    <!-- ======= Clients Section ======= -->
+    <!-- <section id="clients" class="clients section-bg">
+      <div class="container" data-aos="zoom-in">
+
+        <div class="row">
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <img src="assets/img/clients/client-1.png" class="img-fluid" alt="">
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <img src="assets/img/clients/client-2.png" class="img-fluid" alt="">
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <img src="assets/img/clients/client-3.png" class="img-fluid" alt="">
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <img src="assets/img/clients/client-4.png" class="img-fluid" alt="">
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <img src="assets/img/clients/client-5.png" class="img-fluid" alt="">
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <img src="assets/img/clients/client-6.png" class="img-fluid" alt="">
+          </div>
+
+        </div>
+
+      </div>
+    </section> -->
+    <!-- End Clients Section -->
+
+
+    <!-- ======= Testimonials Section ======= -->
+    <!-- <section id="testimonials" class="testimonials">
+      <div class="container" data-aos="zoom-in">
+
+        <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
+                <h3>Saul Goodman</h3>
+                <h4>Ceo &amp; Founder</h4>
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+              </div>
+            </div>
+            
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
+                <h3>Sara Wilsson</h3>
+                <h4>Designer</h4>
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
+                <h3>Jena Karlis</h3>
+                <h4>Store Owner</h4>
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
+                <h3>Matt Brandon</h3>
+                <h4>Freelancer</h4>
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
+                <h3>John Larson</h3>
+                <h4>Entrepreneur</h4>
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+              </div>
+            </div>
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+    </section> -->
+    <!-- End Testimonials Section -->
+
+
+
+
+
+
+
+
+<!-- ======= About Section ======= -->
+    <section id="about" class="about section-bg">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>About</h2>
+          <h3>Find Out More <span>About Us</span></h3>
+          <p> Designing products is just a fraction of our capabilities. The real magic happens in our research and development efforts.</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+            <img src="assets/img/about.jpg" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="">
+          </div>
+          <div class="col-lg-6 pt-4 pt-lg-0 content d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="100">
+            <!-- <h3>Voluptatem dignissimos provident quasi corporis voluptates sit assumenda.</h3> -->
+            <p class="fst-italics" style = "text-align: justify">
+              Our team brings together experts in the fields of Embedded Systems, Artificial Intelligence, CAD Design and R&D. We combine this expertise to turn our clients' ideas into reality, from concept to working prototype.</p>
+            <ul>
+              <li>
+                <i class="bx bx-group"></i>
+                <div>
+                  <h5>Our Clients</h5>
+                  <p>From startups to multinational corporations, in industries including healthcare, logistics, consumer electronics and manufacturing.</p>
+                </div>
+              </li>
+              <li>
+                <i class="bx bx-target-lock"></i>
+                <div>
+                  <h5>Our Mission</h5>
+                  <p>Empowering businesses and organizations with smart engineering to achieve their goals. We believe good engineering can positively impact the world.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="mb-0" style = "text-align: justify">
+              We don't just follow technology. We research it, build it and make it work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section><!-- End About Section -->
+
+    <!-- ======= Counts Section ======= -->
+    <section id="counts" class="counts">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="count-box">
+              <i class="bi bi-gear"></i>
+              <span data-purecounter-start="0" data-purecounter-end="9" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Projects</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mt-5 mt-md-0">
+            <div class="count-box">
+              <i class="bi bi-people"></i>
+              <span data-purecounter-start="0" data-purecounter-end="9" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Clients</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
+            <div class="count-box">
+              <i class="bx bxs-factory"></i>
+              <span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Industries</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
+            <div class="count-box">
+              <i class="bi bi-award"></i>
+              <span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Years of Experience</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Counts Section -->
+
+
+
+    <!-- ======= Team Section ======= -->
+    <!-- <section id="team" class="team section-bg">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>Team</h2>
+          <h3>Our Hardworking <span>Team</span></h3>
+          <p>Ut possimus qui ut temporibus culpa velit eveniet modi omnis est adipisci expedita at voluptas atque vitae autem.</p>
+        </div>
+
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+            <div class="member">
+              <div class="member-img">
+                <img src="assets/img/team/team-1.jpg" class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>Walter White</h4>
+                <span>Chief Executive Officer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+            <div class="member">
+              <div class="member-img">
+                <img src="assets/img/team/team-2.jpg" class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>Sarah Jhonson</h4>
+                <span>Product Manager</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+            <div class="member">
+              <div class="member-img">
+                <img src="assets/img/team/team-3.jpg" class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>William Anderson</h4>
+                <span>CTO</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
+            <div class="member">
+              <div class="member-img">
+                <img src="assets/img/team/team-4.jpg" class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>Amanda Jepson</h4>
+                <span>Accountant</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>End Team Section -->
+
+    <!-- ======= Pricing Section ======= -->
+    <!-- <section id="pricing" class="pricing">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>Pricing</h2>
+          <h3>Check our <span>Pricing</span></h3>
+          <p>Ut possimus qui ut temporibus culpa velit eveniet modi omnis est adipisci expedita at voluptas atque vitae autem.</p>
+        </div>
+
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="box">
+              <h3>Free</h3>
+              <h4><sup>$</sup>0<span> / month</span></h4>
+              <ul>
+                <li>Aida dere</li>
+                <li>Nec feugiat nisl</li>
+                <li>Nulla at volutpat dola</li>
+                <li class="na">Pharetra massa</li>
+                <li class="na">Massa ultricies mi</li>
+              </ul>
+              <div class="btn-wrap">
+                <a href="#" class="btn-buy">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mt-4 mt-md-0" data-aos="fade-up" data-aos-delay="200">
+            <div class="box featured">
+              <h3>Business</h3>
+              <h4><sup>$</sup>19<span> / month</span></h4>
+              <ul>
+                <li>Aida dere</li>
+                <li>Nec feugiat nisl</li>
+                <li>Nulla at volutpat dola</li>
+                <li>Pharetra massa</li>
+                <li class="na">Massa ultricies mi</li>
+              </ul>
+              <div class="btn-wrap">
+                <a href="#" class="btn-buy">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="300">
+            <div class="box">
+              <h3>Developer</h3>
+              <h4><sup>$</sup>29<span> / month</span></h4>
+              <ul>
+                <li>Aida dere</li>
+                <li>Nec feugiat nisl</li>
+                <li>Nulla at volutpat dola</li>
+                <li>Pharetra massa</li>
+                <li>Massa ultricies mi</li>
+              </ul>
+              <div class="btn-wrap">
+                <a href="#" class="btn-buy">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="400">
+            <div class="box">
+              <span class="advanced">Advanced</span>
+              <h3>Ultimate</h3>
+              <h4><sup>$</sup>49<span> / month</span></h4>
+              <ul>
+                <li>Aida dere</li>
+                <li>Nec feugiat nisl</li>
+                <li>Nulla at volutpat dola</li>
+                <li>Pharetra massa</li>
+                <li>Massa ultricies mi</li>
+              </ul>
+              <div class="btn-wrap">
+                <a href="#" class="btn-buy">Buy Now</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section> -->
+    <!-- End Pricing Section -->
+
+
+
+
+
+
+    <!-- ======= Frequently Asked Questions Section ======= -->
+    <section id="faq" class="faq section-bg">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>F.A.Q</h2>
+          <h3>Frequently Asked <span>Questions</span></h3>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-xl-10">
+            <ul class="faq-list">
+
+              <li>
+                <div data-bs-toggle="collapse" class="collapsed question" href="#faq1">What services do you offer? <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></div>
+                <div id="faq1" class="collapse" data-bs-parent=".faq-list">
+                  <p>
+                    We provide end-to-end engineering support for both hardware and software, from idea, design and PoC to a working prototype.
+                  </p>
+                </div>
+              </li>
+
+              <li>
+                <div data-bs-toggle="collapse" href="#faq2" class="collapsed question">How does a project work? <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></div>
+                <div id="faq2" class="collapse" data-bs-parent=".faq-list">
+                  <p>
+                    We start with research and ideas, then design, build a prototype and improve it until the final version is ready. You are involved at every step.
+                  </p>
+                </div>
+              </li>
+
+              <li>
+                <div data-bs-toggle="collapse" href="#faq3" class="collapsed question">How long does a project take? <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></div>
+                <div id="faq3" class="collapse" data-bs-parent=".faq-list">
+                  <p>
+                    It depends on the size and complexity of the project. We give you an estimated timeline after our first discussion.
+                  </p>
+                </div>
+              </li>
+
+              <li>
+                <div data-bs-toggle="collapse" href="#faq4" class="collapsed question">How much does it cost? <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></div>
+                <div id="faq4" class="collapse" data-bs-parent=".faq-list">
+                  <p>
+                    The cost depends on the scope, time and resources needed. You get a detailed quote before any work starts.
+                  </p>
+                </div>
+              </li>
+
+              <li>
+                <div data-bs-toggle="collapse" href="#faq5" class="collapsed question">Can I ask for changes to the design? <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></div>
+                <div id="faq5" class="collapse" data-bs-parent=".faq-list">
+                  <p>
+                    Yes. We revise the design based on your feedback, because we want you to be fully satisfied with the final result.
+                  </p>
+                </div>
+              </li>
+
+              <li>
+                <div data-bs-toggle="collapse" href="#faq6" class="collapsed question">Can you handle urgent projects? <i class="bi bi-chevron-down icon-show"></i><i class="bi bi-chevron-up icon-close"></i></div>
+                <div id="faq6" class="collapse" data-bs-parent=".faq-list">
+                  <p>
+                    We do our best to meet tight deadlines, depending on our team's availability. Tell us your deadline when you contact us.
+                  </p>
+                </div>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Frequently Asked Questions Section -->
+
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title">
+          <h2>Contact</h2>
+          <h3>Let's Build <span>Your Idea</span></h3>
+           <p style = "text-align: center;">
+          Have a product idea or an engineering challenge? Tell us what you need, and we'll come back with the right approach and a clear quote.</p>
+        </div>
+
+        <div class="row" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-lg-6 d-flex align-items-stretch">
+            <div class="info-box w-100 mb-4">
+              <i class="bx bx-map"></i>
+              <h3>Location</h3>
+              <p>Bengaluru, Karnataka, India<br><em>Working with clients worldwide</em></p>
+            </div>
+          </div>
+
+          <div class="col-lg-6 d-flex align-items-stretch">
+            <div class="info-box w-100 mb-4">
+              <i class="bx bx-envelope"></i>
+              <h3>Email Us</h3>
+              <p>reachus@destch.com</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row" data-aos="fade-up" data-aos-delay="100">
+
+          <div class="col-lg-12">
+            <!-- <form action="forms/contact.php" method="post" role="form" class="php-email-form"> -->
+
+            <form id="contact_form" class="php-email-form">
+              <div class="row"> 
+                <div class="form-group">
+                  <input type="text" class="form-control" name="from_name" id="from_name" placeholder="Your Name / Organisation" required>
+                </div>
+                <div class="col form-group">
+                  <input type="email" class="form-control" name="from_email" id="from_email" placeholder="Your Email" required>
+                </div>
+                <div class="col form-group">
+                  <input type="tel" class="form-control" name="from_phone" id="from_phone" placeholder="Your Phone No." required>
+                </div>
+              </div>
+              <input type="hidden" name="subject" id="subject" value="Website enquiry">
+              <div class="form-group">
+                <textarea class="form-control" name="message" id="message" rows="2" placeholder="Message" required></textarea>
+              </div>
+              <!-- <div class="my-3">
+                <div class="loading">Loading</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Your message has been sent. Thank you!</div> -->
+              <!-- </div> -->
+              <div class="text-center"><button id="contact_form_submit_btn" type="submit">Send Message</button></div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+
+
+
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+
+    <!-- <div class="footer-newsletter">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            <h4>Join Our Newsletter</h4>
+            <p>Tamen quem nulla quae legam multos aute sint culpa legam noster magna</p>
+            <form action="" method="post">
+              <input type="email" name="email"><input type="submit" value="Subscribe">
+            </form>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h3>DESTCH<span></span></h3>
+            <p>
+              Bengaluru, Karnataka, India<br><br>
+              <strong>Email:</strong> reachus@destch.com<br>
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Services</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Portfolio</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">About</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Our Services</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a class="scrollto" href="#services">IoT / IIoT Devices</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a class="scrollto" href="#services">Edge AI Devices</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a class="scrollto" href="#services">Electronics &amp; PCB Design</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a class="scrollto" href="#services">Embedded Firmware</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a class="scrollto" href="#services">3D Design &amp; Enclosures</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a class="scrollto" href="#services">Proof of Concept (PoC) Development</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Our Social Networks</h4>
+            <!-- <p>Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p> -->
+            <div class="social-links mt-3">
+              <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
+              <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+              <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
+              <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
+              <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-1">
+      <div class="copyright">
+        &copy; Copyright <strong><span>DESTCH</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/bizland-bootstrap-business-template/ -->
+        Designed by <a href="https://bootstrapmade.com/">DESTCH</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript"> emailjs.init('ay8clgrH8GDhxZogd') </script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <script>
+      const btn = document.getElementById('contact_form_submit_btn');
+      const contactForm = document.getElementById('contact_form');
+
+      function setSending(sending) {
+        btn.disabled = sending;
+        btn.textContent = sending ? 'Sending...' : 'Send Message';
+      }
+
+      contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        setSending(true);
+
+        // The email subject is filled in automatically
+        const subject = 'Website enquiry from ' + document.getElementById('from_name').value;
+        document.getElementById('subject').value = subject;
+
+        const serviceID = 'default_service';
+        const templateID = 'template_3jzatlk';
+
+        emailjs.sendForm(serviceID, templateID, contactForm)
+        .then(() => {
+          setSending(false);
+          contactForm.reset();
+          alert('Thank you! Your message has been sent.');
+        }, () => {
+          setSending(false);
+          alert('Sorry, your message could not be sent. Please email us at reachus@destch.com.');
+        });
+      });
+  </script>
+
+  <script>
+      // Portfolio tabs: a tab stays hidden until it has at least one project
+      const workTabs = document.querySelectorAll('.work-tabs button');
+      const workItems = document.querySelectorAll('.work-item');
+      const inTab = (item, tab) => tab === 'all' || item.dataset.tabs.split(' ').includes(tab);
+
+      workTabs.forEach(function(button) {
+        const tab = button.dataset.tab;
+        button.hidden = ![...workItems].some(item => inTab(item, tab));
+        button.addEventListener('click', function() {
+          workTabs.forEach(b => b.classList.toggle('active', b === button));
+          const shown = [...workItems].filter(item => inTab(item, tab));
+          workItems.forEach(function(item) {
+            const size = tab === 'all' ? item.dataset.size : (shown.length === 1 ? 12 : 6);
+            item.className = 'work-item col-md-' + size + (shown.includes(item) ? '' : ' d-none');
+          });
+        });
+      });
+  </script>
+
+  <!-- ======= Moving tech ring behind the first screen ======= -->
+  <style>
+    #hero { background: radial-gradient(circle at 74% 58%, #0f2c52 0%, #0b213f 32%, #091a31 60%, #060f1e 100%); overflow: hidden; }
+    #hero:before { background: linear-gradient(90deg, rgba(7, 20, 39, 0.75) 0%, rgba(7, 20, 39, 0.35) 38%, rgba(7, 20, 39, 0) 62%); z-index: 1; }
+    #hero .container { z-index: 2; }
+    #hero-art { position: absolute; inset: 0; perspective: 1100px; pointer-events: none; }
+    #hero-art svg { position: absolute; overflow: visible; }
+    #hero-art .lines { inset: 0; width: 100%; height: 100%; opacity: 0.6; }
+    #hero-art .disc { width: 820px; height: 820px; left: 74%; top: 60%; margin: -410px 0 0 -410px; transform: rotateX(60deg) rotateZ(-14deg); opacity: 0.55; }
+    #hero-art .glow { position: absolute; left: 74%; top: 60%; width: 620px; height: 300px; margin: -150px 0 0 -310px; background: radial-gradient(ellipse, rgba(255, 123, 26, 0.26), rgba(255, 107, 0, 0.07) 45%, rgba(255, 107, 0, 0) 70%); }
+    #hero-art .beam { position: absolute; left: 74%; bottom: 40%; width: 300px; height: 62%; margin-left: -150px; background: linear-gradient(to top, rgba(120, 190, 255, 0.14), rgba(120, 190, 255, 0)); clip-path: polygon(28% 88%, 72% 88%, 96% 0, 4% 0); -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 42%, #000 58%, transparent 92%); mask-image: linear-gradient(90deg, transparent 8%, #000 42%, #000 58%, transparent 92%); }
+    #hero-art.pause * { animation-play-state: paused !important; }
+    #hero-art .ring { transform-origin: 410px 410px; animation: hero-turn linear infinite; }
+    #hero-art .dot { animation: hero-dot 3s infinite; }
+    #hero-art .flow { stroke-dasharray: 26 400; animation: hero-flow 5s linear infinite; }
+    @keyframes hero-turn { to { transform: rotate(360deg); } }
+    @keyframes hero-dot { 50% { opacity: 0.15; } }
+    @keyframes hero-flow { from { stroke-dashoffset: 426; } to { stroke-dashoffset: 0; } }
+    @media (max-width: 991px) { #hero-art .disc { width: 560px; height: 560px; margin: -280px 0 0 -280px; left: 62%; top: 80%; } #hero-art .glow { left: 62%; top: 80%; width: 400px; margin-left: -200px; } #hero-art .beam { left: 62%; bottom: 20%; height: 50%; opacity: 0.6; } }
+    @media (prefers-reduced-motion: reduce) { #hero-art * { animation: none !important; } }
+  </style>
+  <script>
+    (function() {
+      const hero = document.getElementById('hero');
+      const art = document.createElement('div');
+      art.id = 'hero-art';
+      art.setAttribute('aria-hidden', 'true');
+      let seed = 11;
+      const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+      const P = (r, d) => { const t = d * Math.PI / 180; return (410 + r * Math.cos(t)).toFixed(1) + ' ' + (410 + r * Math.sin(t)).toFixed(1); };
+      const arc = (r, a, b, w, c, o) => '<path d="M' + P(r, a) + 'A' + r + ' ' + r + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 1 ' + P(r, b) + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" opacity="' + o + '"/>';
+      const blue = '#6db8ff', orange = '#ff7b1a';
+      const ring = (time, back, inner) => '<g class="ring" style="animation-duration:' + time + 's' + (back ? ';animation-direction:reverse' : '') + '">' + inner + '</g>';
+      const ticks = (r1, r2, n, w, c, o) => { let s = ''; for (let i = 0; i < n; i++) { s += 'M' + P(r1, i * 360 / n) + 'L' + P(r2, i * 360 / n); } return '<path d="' + s + '" stroke="' + c + '" stroke-width="' + w + '" opacity="' + o + '"/>'; };
+      const parts = (r, w, n, o) => { let s = '', a = 0; for (let i = 0; i < n; i++) { const len = rnd(8, 300 / n); s += arc(r, a, a + len, w, i % 4 === 1 ? orange : blue, o * rnd(0.55, 1)); a += len + rnd(5, 60 / n + 6); } return s; };
+      const full = (r, w, o) => '<circle cx="410" cy="410" r="' + r + '" fill="none" stroke="' + blue + '" stroke-width="' + w + '" opacity="' + o + '"/>';
+
+      // The chip in the middle, with an AND gate symbol
+      let pins = '';
+      for (let i = -3; i <= 3; i++) {
+        const p = 410 + i * 20;
+        pins += 'M' + p + ' 318v-26M' + p + ' 502v26M318 ' + p + 'h-26M502 ' + p + 'h26';
+      }
+      const chip = '<path d="' + pins + '" stroke="' + blue + '" stroke-width="7" opacity=".85"/><rect x="318" y="318" width="184" height="184" rx="18" fill="#0a1d3a" stroke="' + orange + '" stroke-width="5"/><rect x="348" y="348" width="124" height="124" rx="10" fill="none" stroke="' + blue + '" stroke-width="2.5" opacity=".8"/><path d="M358 394h24M358 426h24M443 410h19" stroke="' + orange + '" stroke-width="7" stroke-linecap="round"/><path d="M382 376h27a34 34 0 0 1 0 68h-27z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>';
+      const disc = '<svg class="disc" viewBox="0 0 820 820">' + full(172, 2, 0.6) + ring(60, 0, parts(190, 9, 7, 0.9)) + ring(90, 1, ticks(208, 222, 90, 2, blue, 0.6) + full(228, 1.5, 0.5)) + ring(75, 0, parts(250, 20, 9, 0.5) + full(268, 2, 0.7)) + ring(110, 1, ticks(280, 300, 36, 8, blue, 0.4)) + ring(70, 1, parts(322, 6, 11, 0.95)) + ring(120, 0, full(342, 1.5, 0.5) + ticks(342, 354, 120, 1.6, blue, 0.55)) + ring(95, 0, parts(380, 14, 8, 0.55)) + full(402, 1.5, 0.35) + chip + '</svg>';
+
+      // Circuit lines and small lights in the background
+      let lines = '';
+      for (let i = 0; i < 26; i++) {
+        let x = rnd(560, 1600), y = rnd(20, 860), d = 'M' + x.toFixed(0) + ' ' + y.toFixed(0);
+        const way = rnd(0, 1) < 0.5 ? -1 : 1;
+        const a = rnd(60, 190), b = rnd(20, 70), c = rnd(40, 140);
+        d += 'h' + (way * a).toFixed(0) + 'l' + (way * b).toFixed(0) + ' ' + (rnd(0, 1) < 0.5 ? -b : b).toFixed(0) + 'h' + (way * c).toFixed(0);
+        lines += '<path d="' + d + '" fill="none" stroke="' + blue + '" stroke-width="1.4" opacity=".2"/>';
+        if (i % 3 === 0) { lines += '<path class="flow" style="animation-delay:-' + rnd(0, 5).toFixed(1) + 's" d="' + d + '" fill="none" stroke="' + (i % 2 ? blue : orange) + '" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>'; }
+        lines += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="3.2" fill="none" stroke="' + blue + '" stroke-width="1.4" opacity=".45"/>';
+      }
+      for (let i = 0; i < 60; i++) {
+        lines += '<circle class="dot" style="animation-delay:-' + rnd(0, 3).toFixed(1) + 's" cx="' + rnd(300, 1600).toFixed(0) + '" cy="' + rnd(0, 900).toFixed(0) + '" r="' + rnd(0.8, 2.4).toFixed(1) + '" fill="' + (i % 6 ? '#9fd0ff' : orange) + '" opacity=".7"/>';
+      }
+      art.innerHTML = '<svg class="lines" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice">' + lines + '</svg><div class="glow"></div>' + disc + '<div class="beam"></div>';
+      hero.insertBefore(art, hero.firstChild);
+      // Stop the movement when the first screen is not visible
+      new IntersectionObserver(items => art.classList.toggle('pause', !items[items.length - 1].isIntersecting)).observe(hero);
+    })();
+  </script>
+
+  <!-- ======= Microchip robot that greets visitors ======= -->
+  <style>
+    #bot { position: fixed; left: 0; top: 0; width: 122px; z-index: 990; opacity: 0; transform: translate(-150px, 70vh); transition: transform 1.6s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0.6s; pointer-events: none; }
+    #bot.in { opacity: 1; }
+    #bot button { background: none; border: 0; padding: 0; pointer-events: auto; }
+    #bot-body { display: block; width: 100%; cursor: pointer; }
+    #bot svg { display: block; width: 100%; overflow: visible; }
+    #bot svg * { transform-box: fill-box; }
+    #bot-say { position: absolute; left: 100%; bottom: 78%; width: max-content; max-width: 230px; background: #fff; color: #0b1f3a; font-size: 14px; font-weight: 600; line-height: 1.35; padding: 10px 14px; border-radius: 14px 14px 14px 2px; box-shadow: 0 8px 26px rgba(11, 31, 58, 0.28); opacity: 0; transform: scale(0.6); transform-origin: left bottom; transition: 0.25s; }
+    #bot-say.on { opacity: 1; transform: none; }
+    #bot.flip #bot-say { left: auto; right: 96%; border-radius: 14px 14px 2px 14px; transform-origin: right bottom; }
+    #bot.high #bot-say { bottom: auto; top: -14px; transform-origin: left top; border-radius: 14px; }
+    #bot .bot-link { display: block; margin-top: 8px; background: #ff6b00; color: #0b1f3a; font-weight: 700; padding: 5px 12px; border-radius: 50px; pointer-events: none; }
+    #bot-say.on .bot-link { pointer-events: auto; }
+    #bot #bot-close { position: absolute; top: -4px; left: -8px; width: 24px; height: 24px; border-radius: 50%; background: #0b1f3a; color: #fff; font-size: 14px; line-height: 24px; opacity: 0; transition: 0.2s; }
+    #bot:hover #bot-close, #bot #bot-close:focus-visible { opacity: 1; }
+    #bot .float { animation: bot-float 2.6s ease-in-out infinite; }
+    #bot .jet { transform-origin: 50% 0; animation: bot-jet 0.22s linear infinite alternate; }
+    #bot .eye { transform-origin: 50% 50%; animation: bot-blink 4.2s infinite; }
+    #bot .eyes { transition: transform 0.35s; }
+    #bot .led { animation: bot-led 1.4s infinite; }
+    #bot .arm-r { transform-origin: 0 100%; transition: transform 0.3s; }
+    #bot .arm-l { transform-origin: 100% 0; transition: transform 0.3s; }
+    #bot .all { transform-origin: 50% 50%; }
+    #bot.wave .arm-r { animation: bot-wave 0.42s ease-in-out infinite alternate; }
+    #bot.jump .all { animation: bot-jump 0.7s ease-in-out 2; }
+    #bot.spin .all { animation: bot-spin 0.9s ease-in-out; }
+    #bot.dance .all { animation: bot-dance 0.5s ease-in-out infinite alternate; }
+    #bot.dance .arm-l { transform: rotate(38deg); }
+    #bot.dance .arm-r { transform: rotate(22deg); }
+    #bot.right .all { transform: rotate(9deg); }
+    #bot.left .all { transform: rotate(-9deg); }
+    @keyframes bot-float { 50% { transform: translateY(-7px); } }
+    @keyframes bot-jet { from { transform: scaleY(0.75); } to { transform: scaleY(1.15); } }
+    @keyframes bot-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+    @keyframes bot-led { 50% { opacity: 0.25; } }
+    @keyframes bot-wave { from { transform: rotate(-16deg); } to { transform: rotate(26deg); } }
+    @keyframes bot-jump { 40% { transform: translateY(-46px) scale(0.97, 1.05); } }
+    @keyframes bot-spin { to { transform: rotate(360deg); } }
+    @keyframes bot-dance { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+    @media (max-width: 767px) { #bot { width: 84px; } #bot-say { font-size: 13px; max-width: 180px; } }
+    @media (prefers-reduced-motion: reduce) { #bot, #bot * { animation: none !important; transition: none !important; } }
+  </style>
+  <div id="bot">
+    <button type="button" id="bot-body" aria-label="Say hi and go to the contact form">
+      <svg viewBox="0 0 120 132" aria-hidden="true">
+        <g class="all"><g class="float">
+          <path class="jet" d="M50 101 Q60 134 70 101 Z" fill="#ffb347"/><path class="jet" d="M54 101 Q60 120 66 101 Z" fill="#fff3d6"/>
+          <g stroke="#c3ccda" stroke-width="5" stroke-linecap="round"><path d="M40 24v-10M53 24v-10M67 24v-10M80 24v-10"/></g>
+          <g class="arm-l"><path d="M24 68 Q9 74 11 88" fill="none" stroke="#c3ccda" stroke-width="6.5" stroke-linecap="round"/><circle cx="11" cy="91" r="8.5" fill="#fff" stroke="#0b1f3a" stroke-width="2.5"/></g>
+          <g class="arm-r"><path d="M96 68 Q113 64 112 46" fill="none" stroke="#c3ccda" stroke-width="6.5" stroke-linecap="round"/><path d="M108 38v-7M112.5 37v-9M117 38v-7" stroke="#0b1f3a" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="41" r="8.5" fill="#fff" stroke="#0b1f3a" stroke-width="2.5"/><path d="M108 38v-7M112.5 37v-9M117 38v-7" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g>
+          <rect x="20" y="22" width="80" height="74" rx="22" fill="#ff6b00" stroke="#0b1f3a" stroke-width="3"/>
+          <path d="M30 35 Q33 28 42 28" fill="none" stroke="#ffb98a" stroke-width="4" stroke-linecap="round"/>
+          <rect x="28" y="34" width="64" height="47" rx="16" fill="#0b1f3a"/>
+          <g class="eye"><ellipse cx="46" cy="52" rx="10.5" ry="12" fill="#fff"/><ellipse cx="74" cy="52" rx="10.5" ry="12" fill="#fff"/><g class="eyes"><circle cx="47.5" cy="54" r="5.8" fill="#0b1f3a"/><circle cx="72.5" cy="54" r="5.8" fill="#0b1f3a"/><circle cx="49.5" cy="51.5" r="2" fill="#fff"/><circle cx="74.5" cy="51.5" r="2" fill="#fff"/></g></g>
+          <ellipse cx="35.5" cy="67" rx="4.5" ry="3" fill="#ff7f8f"/><ellipse cx="84.5" cy="67" rx="4.5" ry="3" fill="#ff7f8f"/>
+          <path d="M51 67h18q0 10-9 10t-9-10z" fill="#fff"/><path d="M55.5 74.5q4.5-4 9 0-2 2.5-4.5 2.5t-4.5-2.5z" fill="#ff7f8f"/>
+          <circle class="led" cx="42" cy="89" r="3" fill="#fff"/><path d="M52 89h26" stroke="#0b1f3a" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          <path d="M46 94h28l-4 8H50z" fill="#c3ccda"/>
+        </g></g>
+      </svg>
+    </button>
+    <div id="bot-say" role="status"></div>
+    <button type="button" id="bot-close" aria-label="Hide the robot">&times;</button>
+  </div>
+  <script>
+    (function() {
+      const bot = document.getElementById('bot');
+      const say = document.getElementById('bot-say');
+      const eyes = bot.querySelector('.eyes');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { if (sessionStorage.getItem('botHidden') === '1') { bot.remove(); return; } } catch (e) {}
+
+      // What the robot explains in each part of the page
+      const guide = {
+        services: 'One team for your hardware, software and AI. ' + (matchMedia('(hover: hover)').matches ? 'Point at a box, I\'ll tell you more!' : 'Take a look!'),
+        portfolio: 'Take a look at our projects. Yours can be next!',
+        about: 'We don\'t just talk. We research it, build it and make it work.',
+        contact: 'Ready? Send us your idea. It only takes a minute!'
+      };
+      const services = [
+        'Know what\'s happening at your site, from anywhere. That\'s IoT!',
+        'A device that thinks by itself, even without internet. Cool, right?',
+        'Every smart device needs a good board. We\'ll design yours!',
+        'Great hardware needs great firmware. We write it for you!',
+        'A case that fits your electronics perfectly. Yes, we do that too!',
+        'Not sure about your idea? Start small with a PoC, then decide.'
+      ];
+      const lines = ['Have an idea? Don\'t let it sleep. Let\'s build it!', 'Tell us your idea. Asking is free!', 'Hardware, software, AI... we do it all. What do you need?', 'Is your deadline close? Talk to us today!'];
+      const told = {};
+      let x = 0, y = 0, at = [0, 1], talk, stop, next, busyUntil = 0, quietUntil = 0, ready = false;
+
+      const small = () => innerWidth < 992;
+      const size = () => bot.offsetWidth;
+      function speak(text, time, link) {
+        time = time || 4000;
+        say.textContent = text;
+        if (link) {
+          const go = document.createElement('button');
+          go.type = 'button';
+          go.className = 'bot-link';
+          go.textContent = 'Talk to us \u2192';
+          go.addEventListener('click', contact);
+          say.appendChild(go);
+        }
+        say.classList.add('on');
+        busyUntil = Date.now() + time;
+        clearTimeout(talk);
+        talk = setTimeout(() => say.classList.remove('on'), time);
+      }
+      function contact() {
+        told.contact = true;
+        quietUntil = Date.now() + 2500;
+        speak('Great! Tell us your idea here.');
+        act('jump', 1450);
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }
+      function act(name, time) {
+        clearTimeout(stop);
+        bot.classList.remove('wave', 'jump', 'spin', 'dance', 'left', 'right');
+        void bot.offsetWidth;
+        bot.classList.add(name);
+        stop = setTimeout(() => bot.classList.remove(name), time);
+      }
+      // Fly to a place on the screen: 0 is left or top, 1 is right or bottom
+      function fly(px, py) {
+        const top = 110, w = document.documentElement.clientWidth;
+        const nx = 14 + px * (w - size() - 28), ny = top + py * (innerHeight - top - size() * 1.1 - 14);
+        if (Math.abs(nx - x) > 40) { act(nx > x ? 'right' : 'left', 1500); }
+        x = nx; y = ny; at = [px, py];
+        bot.classList.toggle('flip', px > 0.5);
+        bot.classList.toggle('high', ny < 230);
+        bot.style.transform = 'translate(' + nx + 'px, ' + ny + 'px)';
+      }
+      function look() {
+        eyes.style.transform = 'translateX(-3.5px)';
+        setTimeout(() => { eyes.style.transform = 'translateX(3.5px)'; }, 700);
+        setTimeout(() => { eyes.style.transform = ''; }, 1500);
+      }
+      // Resting places are at the edges, so the robot does not cover the text for long
+      function roam() {
+        if (small()) { fly(Math.random() < 0.5 ? 0 : 0.8, 1); return; }
+        fly(Math.random() < 0.5 ? 0 : 0.94, Math.random());
+      }
+      const moves = [roam, roam, roam, look, () => act('jump', 1450), () => act('spin', 950), () => act('dance', 2500),
+        () => { act('wave', 2000); speak(lines[Math.floor(Math.random() * lines.length)], 5500, true); }];
+      function loop() {
+        next = setTimeout(() => {
+          if (!document.hidden && Date.now() > busyUntil) { moves[Math.floor(Math.random() * moves.length)](); }
+          loop();
+        }, 4500 + Math.random() * 3500);
+      }
+      function explain(id) {
+        if (!ready || told[id] || Date.now() < quietUntil) { return; }
+        told[id] = true;
+        const right = Object.keys(guide).indexOf(id) % 2 === 0;
+        if (small()) { fly(right ? 0.8 : 0, 1); } else { fly(right ? 0.97 : 0, 0.02); }
+        setTimeout(() => { act('wave', 2400); speak(guide[id], 6000, id === 'portfolio'); }, calm ? 0 : 900);
+      }
+
+      let here = '';
+      const seen = new IntersectionObserver(items => items.forEach(item => {
+        if (item.isIntersecting) { here = item.target.id; explain(here); }
+      }), { rootMargin: '-45% 0px -45% 0px' });
+      Object.keys(guide).forEach(id => { const part = document.getElementById(id); if (part) { seen.observe(part); } });
+      document.querySelectorAll('#services .icon-box').forEach((box, i) => box.addEventListener('mouseenter', () => {
+        if (ready && services[i]) { speak(services[i], 5000); look(); }
+      }));
+
+      setTimeout(() => {
+        bot.classList.add('in');
+        if (small()) { fly(0, 1); } else { fly(0.72, 0.45); }
+        setTimeout(() => {
+          act('wave', 3200);
+          speak('Hi! \u{1F44B} Welcome to DESTCH', 3000);
+          setTimeout(() => { if (!Object.keys(told).length) { speak('Got a product idea? You\'re in the right place!', 4500); } }, 3500);
+          setTimeout(() => { ready = true; if (here) { explain(here); } }, 1500);
+        }, calm ? 0 : 1500);
+        if (!calm) { loop(); }
+      }, 1200);
+      addEventListener('resize', () => fly(at[0], at[1]));
+
+      document.getElementById('bot-body').addEventListener('click', () => {
+        contact();
+      });
+      document.getElementById('bot-close').addEventListener('click', () => {
+        clearTimeout(next);
+        seen.disconnect();
+        bot.style.display = 'none';
+        try { sessionStorage.setItem('botHidden', '1'); } catch (e) {}
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
