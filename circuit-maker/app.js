@@ -779,5 +779,10 @@ async function start(hot) {
   setTimeout(() => index().catch(() => {}), 1500);
 }
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+window.sendInfo = () => {
+  if (!doc.parts.length) { say('Your sheet is empty. Add a part first.'); return null; }
+  const b = bom();
+  return { tool: 'Circuit', title: doc.name, needs: ['Build it', 'Make a PCB', 'Check my circuit', 'Other'], lines: ['Project: ' + doc.name, 'Parts: ' + b.reduce((n, r) => n + r.n, 0), ...b.map(r => `${r.n} x ${r.t}${r.v && r.v !== r.t ? ' (' + r.v + ')' : ''}`)], hint: 'Circuit file: please see the attached PDF.', how: 'Your circuit PDF downloads now. Please add it to the email, then press Send.', file: () => save('pdf') };
+};
 window.circuitTest = { INDEXN: () => INDEX.length, setView, picSym, build, load, READY, check, pdf, svgFile, search, getSym, get doc() { return doc; }, get paths() { return paths; }, addPart, connect, index, route, COMMON: () => COMMON };
 }

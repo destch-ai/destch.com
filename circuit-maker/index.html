@@ -29,14 +29,14 @@ header a{color:#fff;text-decoration:none;font:700 21px/1 Poppins,Arial,sans-seri
 header h1{font:600 15px/1 Poppins,Arial,sans-serif;margin:0 10px 0 0;color:#ffb27a;white-space:nowrap}
 header input{background:#ffffff14;border:1px solid #ffffff38;border-radius:8px;color:#fff;height:40px;padding:0 10px;flex:0 1 230px}
 header button{background:transparent;border-color:#ffffff40;color:#fff}header button:hover{border-color:#fff}
-header .main{background:var(--or);color:#0b1f3a;border-color:var(--or)}header .gap{flex:1}
+header #bSave{background:#fff;color:#0b1f3a;border-color:#fff}header .gap{flex:1}
 </style>
 <header>
   <a href="https://destch.com" title="DESTCH home">DESTCH</a><h1>Circuit Maker</h1>
   <input id="pname" aria-label="Project name" maxlength="60" value="My circuit">
   <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button><button id="bRedo" title="Redo (Ctrl+Y)">Redo</button>
   <span class="gap"></span>
-  <button id="bNew">New</button><button id="bOpen">Open</button><button id="bCheck">Check</button><button id="bSave" class="main">Download free</button>
+  <button id="bNew">New</button><button id="bOpen">Open</button><button id="bCheck">Check</button><button class="sendB" type="button">Send to DESTCH</button><button id="bSave" class="main">Download free</button>
   <input type="file" id="file" accept=".json,application/json" hidden>
 </header>
 
@@ -120,12 +120,13 @@ body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}header{padding:6px 8px;
     <p class="hint">AI can make mistakes. Check the circuit before you build it. Pin order can be different on your board, so follow the pin names.</p>
   </section>
   <section><h2>Ready circuits</h2><div id="ready"></div></section>
-  <section class="build"><h2>Want us to build it?</h2><p>PCB, code, box and final product. Download your PDF and send it to DESTCH.</p><a href="https://destch.com/#contact">Contact DESTCH</a></section>
+  <section class="build"><h2>Want us to build it?</h2><p>PCB, code, box and final product. Send your circuit to DESTCH.</p><button class="sendB" type="button">Send to DESTCH</button></section>
 </aside>
 
 <nav class="tabs" aria-label="Views"><button data-t="parts">Parts</button><button data-t="sheet">Circuit</button><button data-t="ai">AI</button></nav>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx">Close</button></div><div id="db"></div></dialog>
 <script src="pics.js"></script>
 <script src="app.js"></script>
+<script src="../tools/send.js"></script>
 </body>
 </html>
