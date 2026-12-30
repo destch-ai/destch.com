@@ -69,4 +69,8 @@ function demo() {
   for (let i = 0; i < k; i++) for (let j = 0; j < 9; j++) d.setFloat32(84 + i * 50 + 12 + j * 4, p[i * 9 + j], true); return b;
 }
 $('bDemo').addEventListener('click', () => show(demo(), 'example-gear.stl'));
+window.sendInfo = () => {
+  if (!raw) { say('Open an STL file first.'); return null; }
+  return { tool: '3D print', title: file, needs: ['3D print it', 'Change the design', 'Check my file', 'Other'], lines: ['File: ' + file, ...[...$('info').querySelectorAll('dt')].filter(d => /Width|Depth|Height|Volume/.test(d.textContent)).map(d => d.textContent + ': ' + d.nextSibling.textContent), 'Material: ' + document.querySelector('#mat [aria-pressed=true]').textContent], hint: 'My STL file is attached.', how: 'Please add your STL file to the email, then press Send.' };
+};
 window.stlTest = { show, demo, get raw() { return raw; } };

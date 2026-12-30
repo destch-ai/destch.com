@@ -103,5 +103,9 @@ function demo() {
   return [['example-F_Cu.gtl', top], ['example-B_Cu.gbl', bot], ['example-F_Mask.gts', mask], ['example-B_Mask.gbs', mask], ['example-F_Silkscreen.gto', silk], ['example-Edge_Cuts.gm1', edge], ['example.drl', drill]];
 }
 $('bDemo').addEventListener('click', () => open(demo(), 'Example board'));
+window.sendInfo = () => {
+  if (!stack) { say('Open your Gerber files first.'); return null; }
+  return { tool: 'PCB', title: name, needs: ['Make the PCB', 'PCB + parts fitted', 'Check my files', 'Other'], lines: ['File: ' + name, ...[...$('info').querySelectorAll('dt')].filter(d => /width|height|Copper/.test(d.textContent)).map(d => d.textContent + ': ' + d.nextSibling.textContent), 'Board colour: ' + colour], hint: 'My Gerber zip is attached.', how: 'Please add your Gerber zip to the email, then press Send.' };
+};
 window.gerberTest = { take, open, demo, get files() { return files; }, get stack() { return stack; } };
 }
