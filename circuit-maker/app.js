@@ -515,7 +515,8 @@ function pdf(shot) {
   const m = document.createElement('canvas').getContext('2d'), wide = (s, z, b) => { m.font = `${b ? 'bold ' : ''}100px Helvetica, Arial, "Liberation Sans"`; return m.measureText(s).width * z / 100; };
   const W = 842, H = 595, pages = [];
   const text = (x, y, s, z, c = INK, b = 0, a = 's', v = 0) => { const w = wide(s, z, b) * (a === 's' ? 0 : a === 'm' ? 0.5 : 1); return `BT /F${b ? 2 : 1} ${f(z)} Tf ${rgb(c)} rg ${v ? `0 1 -1 0 ${f(x)} ${f(y - w)}` : `1 0 0 1 ${f(x - w)} ${f(y)}`} Tm (${ansi(s)}) Tj ET\n`; };
-  const frame = (title, no) => `${rgb(INK)} RG 1 w 24 24 794 547 re S ${rgb(INK)} rg 24 24 794 40 re f ${rgb('#ff6b00')} rg 24 64 794 3 re f\n` + text(38, 46, 'DESTCH', 15, '#ffffff', 1) + text(38, 33, 'destch.com', 8, '#ffffff') + text(130, 46, doc.name.slice(0, 60), 12, '#ffffff', 1) + text(130, 33, title, 8, '#ffffff') + text(804, 46, today(), 9, '#ffffff', 0, 'e') + text(804, 33, 'Page ' + no, 8, '#ffffff', 0, 'e') + text(38, 12, 'Check this circuit before you build it. DESTCH is not responsible for damage.  Symbols: KiCad libraries, CC BY-SA 4.0.', 7, NUM);
+  const stamp = window.destchMarkPdf?.(), mark = stamp ? [[160, 480], [421, 480], [682, 480], [290, 325], [552, 325], [160, 170], [421, 170], [682, 170]].map(q => `q ${rgb('#e9edf3')} rg .2143 .078 -.078 .2143 ${q[0]} ${q[1]} cm /Mk Do Q\n`).join('') : '';
+  const frame = (title, no) => mark + `${rgb(INK)} RG 1 w 24 24 794 547 re S ${rgb(INK)} rg 24 24 794 40 re f ${rgb('#ff6b00')} rg 24 64 794 3 re f\n` + text(38, 46, 'DESTCH', 15, '#ffffff', 1) + text(38, 33, 'destch.com', 8, '#ffffff') + text(130, 46, doc.name.slice(0, 60), 12, '#ffffff', 1) + text(130, 33, title, 8, '#ffffff') + text(804, 46, today(), 9, '#ffffff', 0, 'e') + text(804, 33, 'Page ' + no, 8, '#ffffff', 0, 'e') + text(38, 12, 'Check this circuit before you build it. DESTCH is not responsible for damage.  Symbols: KiCad libraries, CC BY-SA 4.0.', 7, NUM);
   const b = bounds(), sc = Math.min(0.12, 750 / (b.x1 - b.x0), 470 / (b.y1 - b.y0)), ox = W / 2 - (b.x0 + b.x1) / 2 * sc, oy = 319 + (b.y0 + b.y1) / 2 * sc, X = x => f(ox + x * sc), Y = y => f(oy - y * sc);
   const circ = (x, y, r) => { const k = r * 0.5523, q = (a, c) => X(a) + ' ' + Y(c); return `${q(x + r, y)} m ${q(x + r, y + k)} ${q(x + k, y + r)} ${q(x, y + r)} c ${q(x - k, y + r)} ${q(x - r, y + k)} ${q(x - r, y)} c ${q(x - r, y - k)} ${q(x - k, y - r)} ${q(x, y - r)} c ${q(x + k, y - r)} ${q(x + r, y - k)} ${q(x + r, y)} c h`; };
   let o = frame('Schematic', 1) + '1 J 1 j\n';
@@ -527,29 +528,30 @@ function pdf(shot) {
     else o += `${rgb(s.c)} RG ${s.f ? rgb(s.f) + ' rg ' : ''}${f(s.w * sc)} w ${s.t === 'c' ? circ(s.x, s.y, s.r) : poly(s.a) + (s.z ? ' h' : '')} ${s.f ? 'B' : 'S'}\n`;
   }
   pages.push(o);
-  if (shot) { const k = Math.min(760 / shot.w, 478 / shot.h), w = shot.w * k, h = shot.h * k; pages.push(frame('Wiring picture', 2) + `q ${f(w)} 0 0 ${f(h)} ${f(421 - w / 2)} ${f(319 - h / 2)} cm /Im0 Do Q\n`); }
+  if (shot) { const k = Math.min(760 / shot.w, 478 / shot.h), w = shot.w * k, h = shot.h * k; pages.push(frame('Wiring picture', 2) + `q ${f(w)} 0 0 ${f(h)} ${f(421 - w / 2)} ${f(319 - h / 2)} cm /G0 gs /Im0 Do Q\n`); }
   const rows = bom(); for (let i = 0; i < rows.length; i += 26) {
     let t = frame('Parts list', pages.length + 1) + text(40, 545, 'Qty', 10, INK, 1) + text(80, 545, 'Part', 10, INK, 1) + text(360, 545, 'Value', 10, INK, 1) + text(560, 545, 'Name on drawing', 10, INK, 1);
     rows.slice(i, i + 26).forEach((r, j) => { const y = 526 - j * 17.5; t += text(40, y, r.n + '', 10) + text(80, y, r.t.slice(0, 48), 10) + text(360, y, r.v.slice(0, 34), 10) + text(560, y, r.r.join(', ').slice(0, 44), 10); }); pages.push(t);
   }
   const obj = ['<</Type/Catalog/Pages 2 0 R>>', `<</Type/Pages/Kids[${pages.map((_, i) => 5 + i * 2 + ' 0 R').join(' ')}]/Count ${pages.length}>>`, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
   const im = 5 + pages.length * 2;
-  pages.forEach((p, i) => obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>${shot ? `/XObject<</Im0 ${im} 0 R>>` : ''}>>/Contents ${6 + i * 2} 0 R>>`, `<</Length ${p.length}>>stream\n${p}\nendstream`));
+  pages.forEach((p, i) => obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>${shot || stamp ? `/XObject<<${shot ? `/Im0 ${im} 0 R` : ''}${stamp ? `/Mk ${im + (shot ? 1 : 0)} 0 R` : ''}>>/ExtGState<</G0<</BM/Multiply>>>>` : ''}>>/Contents ${6 + i * 2} 0 R>>`, `<</Length ${p.length}>>stream\n${p}\nendstream`));
   if (shot) obj.push(`<</Type/XObject/Subtype/Image/Width ${shot.w}/Height ${shot.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${shot.d.length}>>stream\n${shot.d}\nendstream`);
+  if (stamp) obj.push(`<</Type/XObject/Subtype/Form/BBox[-520 -260 520 260]/Length ${stamp.length}>>stream\n${stamp}\nendstream`);
   let d = '%PDF-1.4\n'; const off = obj.map((s, i) => { const n = d.length; d += `${i + 1} 0 obj\n${s}\nendobj\n`; return n; }), x = d.length;
   d += `xref\n0 ${obj.length + 1}\n0000000000 65535 f \n${off.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('')}trailer<</Size ${obj.length + 1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
   return new Blob([Uint8Array.from(d, c => c.charCodeAt(0))], { type: 'application/pdf' });
 }
 const files = () => doc.wires.map(o => paths[o.id] ? `<polyline points="${paths[o.id].map(q => q.join()).join(' ')}" fill="none" stroke="${wcol(o)}" stroke-width="${real() ? 26 : 9}" stroke-linejoin="round" stroke-linecap="round"/>` : '').join('') + dotSvg();
-function svgFile() {
+function svgFile(plain) {
   const b = bounds(), p = 120, w = b.x1 - b.x0 + 2 * p, h = b.y1 - b.y0 + 2 * p + 90;
-  return { w, h, s: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x0 - p} ${b.y0 - p} ${w} ${h}" width="${w / 5}" height="${h / 5}" font-family="Helvetica,Arial,sans-serif"><rect x="${b.x0 - p}" y="${b.y0 - p}" width="${w}" height="${h}" fill="#fff"/>${real() ? PICS.defs : ''}${real() ? '' : files()}${doc.parts.map(q => picOf(q) + shapes(q).map(svgOf).join('')).join('')}${real() ? files() : ''}<text x="${b.x1 + p - 30}" y="${b.y1 + p + 45}" font-size="50" text-anchor="end" fill="${NUM}">Made with DESTCH Circuit Maker, destch.com</text></svg>` };
+  return { w, h, s: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x0 - p} ${b.y0 - p} ${w} ${h}" width="${w / 5}" height="${h / 5}" font-family="Helvetica,Arial,sans-serif"><rect x="${b.x0 - p}" y="${b.y0 - p}" width="${w}" height="${h}" fill="#fff"/>${real() ? PICS.defs : ''}${real() ? '' : files()}${doc.parts.map(q => picOf(q) + shapes(q).map(svgOf).join('')).join('')}${real() ? files() : ''}${plain ? '' : window.destchMarkSvg?.(b.x0 - p, b.y0 - p, w, h) || ''}<text x="${b.x1 + p - 30}" y="${b.y1 + p + 45}" font-size="50" text-anchor="end" fill="${NUM}">Made with DESTCH Circuit Maker, destch.com</text></svg>` };
 }
 async function save(kind) {
   if (!doc.parts.length && kind !== 'json') return say('Your sheet is empty. Add a part first.');
   route(); paint(); const name = (doc.name.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'circuit'); let data;
   const cut = async (f, k) => { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(f.s); await im.decode(); const c = document.createElement('canvas'); c.width = Math.round(f.w * k); c.height = Math.round(f.h * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c; };
-  if (kind === 'pdf') { const f = inView('pic', svgFile), c = await cut(f, Math.min(2200 / Math.max(f.w, f.h), 0.6)); const shot = { w: c.width, h: c.height, d: atob(c.toDataURL('image/jpeg', 0.9).split(',')[1]) }; data = inView('sch', () => pdf(shot)); } else if (kind === 'json') data = new Blob([JSON.stringify({ app: 'destch-circuit', ...doc })], { type: 'application/json' });
+  if (kind === 'pdf') { const f = inView('pic', () => svgFile(1)), c = await cut(f, Math.min(2200 / Math.max(f.w, f.h), 0.6)); const shot = { w: c.width, h: c.height, d: atob(c.toDataURL('image/jpeg', 0.9).split(',')[1]) }; data = inView('sch', () => pdf(shot)); } else if (kind === 'json') data = new Blob([JSON.stringify({ app: 'destch-circuit', ...doc })], { type: 'application/json' });
   else {
     const f = svgFile(); if (kind === 'svg') data = new Blob([f.s], { type: 'image/svg+xml' });
     else { const c = await cut(f, Math.min(3500 / Math.max(f.w, f.h), 0.6)); data = await new Promise(r => c.toBlob(r, 'image/png')); }
