@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Block Diagram Maker | DESTCH</title>
+<meta name="description" content="Free and simple block diagram maker. Draw steps, flowcharts and team charts with boxes and arrows, and download a clean picture for Word or slides.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#0b1f3a;--or:#ff6b00;--ink:#0b1f3a;--soft:#53617a;--line:#d9e0ea;--pale:#f3f6fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;background:#fff;color:var(--ink);font:15px/1.45 "Open Sans",Arial,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/232px minmax(0,1fr) 300px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;min-height:40px;padding:6px 12px}button:hover{border-color:var(--navy)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--or);outline-offset:1px}[hidden]{display:none!important}.main{background:var(--or);border-color:var(--or);color:#0b1f3a;font-weight:700}.main:hover{background:#ff8126}
+h2{font:700 17px/1.2 Poppins,Arial,sans-serif;margin:0 0 8px}h3{font:600 14px/1 Poppins,Arial,sans-serif;margin:14px 0 8px}.hint{font-size:13px;color:var(--soft);margin:6px 0}.bad{color:#b3261e;font-weight:600}.good{color:#0a7d43;font-weight:600}
+header{grid-column:1/-1;background:var(--navy);color:#fff;border-top:4px solid var(--or);display:flex;align-items:center;gap:8px;padding:8px 14px}header a{color:#fff;text-decoration:none;font:700 21px/1 Poppins,Arial,sans-serif}header h1{font:600 15px/1 Poppins,Arial,sans-serif;margin:0 6px 0 0;color:#ffb27a;white-space:nowrap}header .gap{flex:1}
+header button:not(.sendB){background:transparent;border-color:#ffffff40;color:#fff}header button:not(.sendB):hover{border-color:#fff}.sw{display:flex;border:1px solid #ffffff40;border-radius:9px;padding:2px}header .sw button{border:0;min-height:34px;border-radius:7px;white-space:nowrap}header .sw [aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600}
+#pname{background:#ffffff14;border:1px solid #ffffff38;border-radius:8px;color:#fff;height:40px;padding:0 10px;flex:0 1 170px}
+#left{border-right:1px solid var(--line);overflow-y:auto;padding:0 12px 16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;line-height:1.15;background:var(--pale);border-color:transparent;touch-action:pan-y}.grid button:hover{border-color:var(--or);background:#fff}.grid svg{width:50px;height:44px}
+#mid{position:relative;overflow:hidden}#sheet{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background-image:radial-gradient(circle,#c3cddb 1px,transparent 1.4px);font-family:Arial,sans-serif}#sheet.wiring{cursor:crosshair}[data-p]{cursor:pointer}[data-w]{cursor:pointer}
+.bar{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}.bar button{background:#fffffff2;pointer-events:auto}#where{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#1f5fbf;color:#fff;border-radius:10px;padding:4px 4px 4px 14px;display:flex;gap:10px;align-items:center}#where button{min-height:34px;color:var(--ink);white-space:nowrap}
+#empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--soft);padding:20px}#empty b{font:600 20px Poppins,Arial,sans-serif;color:var(--ink)}#msg{position:absolute;left:50%;top:60px;transform:translate(-50%,-140px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;transition:transform .2s;max-width:90%;pointer-events:none;z-index:5}#msg.on{transform:translate(-50%,0)}
+#right{border-left:1px solid var(--line);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:20px}#props{border:2px solid var(--or);border-radius:12px;padding:12px;display:grid;gap:8px}#props h2{margin:0;overflow-wrap:anywhere}#props label{display:grid;grid-template-columns:80px 1fr;align-items:center;font-size:14px}#props input,#props select{height:40px;border:1px solid #b9c4d3;border-radius:8px;padding:0 8px;font-size:16px;width:100%;background:#fff}#bDel{color:#b3261e}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+dialog{border:0;border-radius:14px;padding:20px;width:min(440px,calc(100vw - 24px));color:var(--ink)}dialog::backdrop{background:#0b1f3a99}.dh{display:flex;align-items:center;margin-bottom:12px}.dh h2{margin:0;flex:1}.fl{display:grid;gap:8px}.fl button{text-align:left}.fl span{display:block;color:var(--soft);font-size:14px}#bname{width:100%;height:46px;border:1px solid #b9c4d3;border-radius:8px;padding:0 10px;font-size:16px;margin:4px 0 8px}
+.tabs{display:none}
+@media(max-width:1180px){header h1{display:none}body{grid-template-columns:200px minmax(0,1fr) 260px}#pname{flex-basis:110px}header button{padding:6px 9px}}
+@media(max-width:899px){body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}header{padding:6px 8px;gap:6px;flex-wrap:wrap}header a{font-size:17px}#pname{flex:1 1 80px}header button{font-size:14px}header .gap{display:none}#left,#right,#mid,#kmap{grid-area:2/1;border:0}#left,#right{visibility:hidden;background:#fff;z-index:2}body[data-tab=parts] #left,body[data-tab=tools] #right{visibility:visible}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs{grid-row:3;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#fff;z-index:3}.tabs button{border:0;border-radius:0;min-height:52px;font-weight:600}.tabs [aria-pressed=true]{box-shadow:inset 0 4px var(--or)}.bar button{padding:6px 9px;font-size:14px}.kg{grid-template-columns:minmax(0,1fr)}.kg>div:nth-of-type(2){order:3}#kmap{grid-row:2/4;padding:14px}#stat{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[data-b]{cursor:move}[data-l]{cursor:pointer}.dotc{cursor:crosshair}.wiring [data-b]{cursor:crosshair}textarea{width:100%;min-height:64px;border:1px solid #b9c4d3;border-radius:8px;padding:8px 10px;font-size:16px;resize:vertical}#props label{display:block;font-size:14px;color:var(--soft)}#vC{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}#vC button{min-height:32px;padding:0;border-width:3px}#vC [aria-pressed=true]{outline:3px solid var(--or);outline-offset:1px}#fB,#fL{display:grid;gap:8px}.grid svg{width:34px;height:34px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grid svg{width:54px;height:54px}.grid button{font-size:13px;padding:8px 4px}#edit{position:absolute;min-height:0;resize:none;border:2px solid var(--or);border-radius:8px;text-align:center;font-weight:600;font-family:Arial,sans-serif;padding:8px;z-index:4;background:#fff}#ready{display:grid;gap:6px}#ready button{text-align:left}
+.build{background:var(--navy);color:#fff;border-radius:12px;padding:16px;margin-top:auto}.build h2{color:#fff}.build p{margin:0 0 12px;font-size:14px}
+</style>
+</head>
+<body data-tab="sheet">
+<header><a href="/" title="DESTCH home">DESTCH</a><h1>Block Diagram Maker</h1><input id="pname" aria-label="Diagram name" maxlength="60"><button id="bUndo">Undo</button><button id="bRedo">Redo</button><span class="gap"></span>
+<button id="bArr" title="Put the boxes in order, left to right">Order →</button><button id="bArrV" title="Put the boxes in order, top to bottom">Order ↓</button><button id="bNew">New</button><button id="bOpen">Open</button><button id="bSave" class="main">Download free</button><input type="file" id="file" accept=".json,application/json" hidden></header>
+<aside id="left" aria-label="Blocks"><div id="list"></div></aside>
+<main id="mid"><svg id="sheet" role="application" aria-label="Diagram sheet"><g id="groups"></g><g id="links"></g><g id="blocks"></g><g id="marks"></g><g id="ghost" pointer-events="none"></g></svg>
+<textarea id="edit" maxlength="200" aria-label="Text" hidden></textarea>
+<div id="empty" hidden><b>Start your diagram</b><span>Press a shape, or open a ready example.</span></div><div class="bar"><button id="bOut" aria-label="Zoom out">−</button><button id="bIn" aria-label="Zoom in">+</button><button id="bFit">Show all</button></div><div id="msg" role="status"></div></main>
+<aside id="right" aria-label="Selected block and ready diagrams">
+<section id="props" hidden><h2 id="ptitle"></h2><label><span id="lT"></span><textarea id="vT" maxlength="200"></textarea></label>
+<div id="fB"><div id="vC" role="group" aria-label="Colour"></div><label>Shape<select id="vS"><option value="box">Box<option value="round">Round box<option value="diamond">Decision<option value="circle">Circle<option value="text">Text only</select></label></div>
+<div id="fL"><label>Line<select id="vK"></select></label><label>Arrow<select id="vE"><option value="one">One way<option value="both">Both ways<option value="none">No arrow</select></label><button id="bTurn">Turn the arrow around</button></div>
+<div class="two"><button id="bCopy">Copy</button><button id="bDel">Delete</button></div></section>
+<section><h2>Ready examples</h2><div id="ready"></div><p class="hint">Press a box. Then press an orange <b>+</b> to add the next step, or drag the <b>+</b> to another box to join them. Press twice on a box to change the text.</p></section>
+<section class="build"><h2>Want us to build it?</h2><p>From your plan to the real product. Send your idea to DESTCH.</p><button class="sendB" type="button">Send to DESTCH</button></section></aside>
+<nav class="tabs" aria-label="Views"><button data-t="parts">Shapes</button><button data-t="sheet">Diagram</button><button data-t="tools">Edit and ready</button></nav>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Download</h2><button id="dx">Close</button></div><div class="fl"><button id="dPng"><b>PNG picture</b><span>For your report or slides</span></button><button id="dSvg"><b>SVG drawing</b><span>Sharp at any size</span></button><button id="dJson"><b>Project file</b><span>Open it here again later</span></button></div><p class="hint">All free. Your diagram stays on your device.</p></dialog>
+<script src="block-diagram.js"></script>
+<script src="send.js"></script>
+</body>
+</html>
