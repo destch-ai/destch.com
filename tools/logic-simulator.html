@@ -39,7 +39,7 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(440px,calc(100vw - 24p
 <header><a href="/" title="DESTCH home">DESTCH</a><h1>Logic Simulator</h1>
 <div class="sw" role="group" aria-label="Page"><button id="pgC" aria-pressed="true">Circuit</button><button id="pgK" aria-pressed="false">K-map</button></div>
 <input id="pname" aria-label="Project name" maxlength="60"><button id="bUndo">Undo</button><button id="bRedo">Redo</button><span class="gap"></span>
-<div class="sw" role="group" aria-label="Mode"><button id="mS" aria-pressed="true">Student</button><button id="mP" aria-pressed="false">Pro</button></div>
+<div class="sw" role="group" aria-label="Mode"><button id="mS" aria-pressed="true">Basic</button><button id="mP" aria-pressed="false">Pro</button></div>
 <button id="bNew">New</button><button id="bOpen">Open</button><button id="bSave">Save</button><button class="sendB" type="button">Send to DESTCH</button><input type="file" id="file" accept=".json,application/json" hidden></header>
 <aside id="left" aria-label="Parts"><section class="pro"><h3>My blocks</h3><div id="blocks"></div><button id="bBlock" style="width:100%">Save this circuit as a block</button></section><div id="list"></div></aside>
 <main id="mid"><svg id="sheet" role="application" aria-label="Logic sheet"><g id="wires"></g><g id="parts"></g><g id="pins"></g><g id="ghost" pointer-events="none"></g></svg>

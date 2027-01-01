@@ -27,13 +27,12 @@ aside h2{font:700 17px/1.2 Poppins,Arial,sans-serif;margin:0 0 8px}dl{margin:0;d
 .hint{font-size:13px;color:var(--soft);margin:8px 0 0}.build{background:var(--navy);color:#fff;border-radius:12px;padding:16px;margin-top:auto}.build p{margin:0 0 12px;font-size:14px}.build a{display:block;text-align:center;background:var(--or);color:#0b1f3a;font-weight:700;text-decoration:none;border-radius:8px;padding:12px}
 #msg{position:absolute;left:50%;top:14px;transform:translate(-50%,-90px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;transition:transform .2s;max-width:90%;pointer-events:none}#msg.on{transform:translate(-50%,0)}
 @media(max-width:899px){body{grid-template:auto minmax(0,55fr) minmax(0,45fr)/minmax(0,1fr)}aside{border:0;border-top:1px solid var(--line)}header{padding:6px 8px}header a{font-size:17px}header button{padding:6px 10px;font-size:14px}}
-@media(max-width:899px){header .sendB{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.sw{width:42px;padding:0}
 </style>
 </head>
 <body>
-<header><a href="/" title="DESTCH home">DESTCH</a><h1>STL Viewer</h1><span class="gap"></span><button class="sendB" type="button">Send to DESTCH</button><button id="bShot" disabled>Save picture</button><button id="bOpen">Open file</button><input type="file" id="file" accept=".stl,model/stl" hidden></header>
+<header><a href="/" title="DESTCH home">DESTCH</a><h1>STL Viewer</h1><span class="gap"></span><button id="bShot" disabled>Save picture</button><button id="bOpen">Open file</button><input type="file" id="file" accept=".stl,model/stl" hidden></header>
 <main id="stage"><canvas id="view" aria-label="3D model"></canvas>
 <div id="drop"><b>Open your 3D file</b><p>Drop an STL file here. It stays on your device and is not uploaded.</p><div class="row"><button class="main" id="bOpen2">Choose STL file</button><button id="bDemo">See an example</button></div></div>
 <div class="row bar" id="bar" hidden><button data-v="iso">3D view</button><button data-v="front">Front</button><button data-v="right">Side</button><button data-v="top">Top</button><button id="bSpin" aria-pressed="false">Turn</button><button id="bWire" aria-pressed="false">Lines</button></div><div id="msg" role="status"></div></main>
