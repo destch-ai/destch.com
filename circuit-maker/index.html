@@ -36,7 +36,7 @@ header #bSave{background:#fff;color:#0b1f3a;border-color:#fff}header .gap{flex:1
   <input id="pname" aria-label="Project name" maxlength="60" value="My circuit">
   <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button><button id="bRedo" title="Redo (Ctrl+Y)">Redo</button>
   <span class="gap"></span>
-  <button id="bNew">New</button><button id="bOpen">Open</button><button id="bCheck">Check</button><button id="bSave" class="main">Download free</button>
+  <button id="bNew">New</button><button id="bOpen">Open</button><button id="bCheck">Check</button><button id="bSim" aria-pressed="false">Simulate</button><button id="bSave" class="main">Download free</button>
   <input type="file" id="file" accept=".json,application/json" hidden>
 </header>
 
@@ -82,9 +82,21 @@ summary{font:600 14px/1 Poppins,Arial,sans-serif;padding:12px 0;cursor:pointer}
   <section id="props" hidden aria-label="Selected part">
     <h2 id="ptitle"></h2>
     <div id="pedit"><label id="prefl">Name<input id="pref" maxlength="12"></label><label>Value<input id="pval" maxlength="40"></label></div>
+    <div id="simset"></div>
     <div id="pturn"><div class="two"><button id="bTurn" title="R">Turn</button><button id="bFlip" title="F">Flip</button></div><div class="two one"><button id="bCopy" title="Ctrl+D">Copy</button></div></div>
     <button id="bDel" title="Delete">Delete</button>
   </section>
+<style>
+#bSim{background:var(--or);border-color:var(--or);color:#0b1f3a;font-weight:700}#bSim[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+#ready h3{font:600 15px/1.2 Poppins,Arial,sans-serif;margin:10px 0 0}#simset button{width:100%;margin-bottom:8px}#simset select{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:16px;color:var(--ink)}#simset input[type=range]{padding:0;accent-color:var(--or)}
+#sim{position:absolute;left:0;right:0;bottom:0;height:47%;background:#fff;border-top:3px solid var(--or);display:flex;flex-direction:column;z-index:1}.simon #sheet{height:53%}.simon .zoom{bottom:calc(47% + 10px)}.simon .views{top:auto;left:auto;right:12px;bottom:calc(47% + 10px)}
+#simTabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;padding:0 8px;flex:none}#simTabs button{flex:none;border:0;border-radius:0;white-space:nowrap;font-weight:600;min-height:44px}#simTabs [aria-selected=true]{box-shadow:inset 0 -4px var(--or)}#simX{margin-left:auto}
+#simBody{overflow:auto;padding:10px 14px;flex:1}#simCtl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}#simCtl label{font-size:13px;color:var(--soft)}#simCtl label>input:not([type]),#simCtl select{display:block;height:40px;border:1px solid #b9c4d3;border-radius:8px;padding:0 8px;font-size:16px;color:var(--ink);background:#fff;max-width:260px}#simCtl .hint{margin:0}#simCtl details{flex-basis:100%}#simCtl summary{padding:6px 0}#simLines{display:flex;flex-wrap:wrap;gap:4px 16px}#simLines label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;min-height:34px}#simLines input{width:18px;height:18px;accent-color:var(--or)}
+#simMsg p{margin:6px 0;font-size:14px}#simPlot svg{display:block;max-width:100%;touch-action:pan-y;cursor:crosshair}#simPlot .lg{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;margin:6px 0;min-height:22px}#simPlot .lg span::before{content:"";display:inline-block;width:14px;height:4px;background:var(--c);margin-right:6px;vertical-align:4px}#simPlot .lg i{font-style:normal;color:var(--soft)}
+#simTab table{border-collapse:collapse;font-size:14px;margin-top:8px}#simTab th,#simTab td{text-align:left;padding:5px 16px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}#simTab i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}#simTab{overflow-x:auto}
+@media(max-width:899px){#sim{height:58%}.simon #sheet{height:42%}.simon .zoom,.simon .views,.simon #props{display:none}}
+</style>
+  <section id="sim" hidden aria-label="Simulator"><div id="simTabs" role="tablist"><button role="tab" data-p="live">Live values</button><button role="tab" data-p="time">Time graph</button><button role="tab" data-p="freq">Frequency</button><button role="tab" data-p="sweep">Change a value</button><button role="tab" data-p="tol">Part limits</button><button id="simX">Close</button></div><div id="simBody"><div id="simCtl"></div><div id="simMsg" role="status"></div><div id="simPlot"></div><div id="simTab"></div><p class="hint">This is a calculation with simple part models. Test on a real board before you build.</p></div></section>
   <div id="msg" role="status"></div>
 </main>
 
@@ -127,6 +139,8 @@ body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}header{padding:6px 8px;
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx">Close</button></div><div id="db"></div></dialog>
 <script src="pics.js"></script>
 <script src="app.js"></script>
+<script src="../tools/sim-core.js"></script>
+<script src="../tools/sim.js"></script>
 <script src="../tools/send.js"></script>
 </body>
 </html>

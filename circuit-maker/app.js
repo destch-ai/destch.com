@@ -254,7 +254,7 @@ function draw() {
   $('empty').hidden = doc.parts.length > 0;
   $('bUndo').disabled = !undo.length; $('bRedo').disabled = !redo.length;
   if (document.activeElement !== $('pname')) $('pname').value = doc.name;
-  look(); side();
+  look(); side(); window.simDraw?.();
 }
 function look() {
   const r = $('sheet').getBoundingClientRect();
@@ -412,7 +412,7 @@ $('sheet').addEventListener('pointermove', e => {
 });
 const lift = e => {
   fingers.delete(e.pointerId); pinch = 0;
-  if (drag?.k === 'p' && drag.moved) done();
+  if (drag?.k === 'p') drag.moved ? done() : e.type === 'pointerup' && window.simTap?.(drag.o);
   if (drag?.k === 'n' && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12) { const n = hitPin(e), a = drag.n; if (n && n + '' !== a + '') { stopWire(); connect(a, n); } else if (!n) stopWire(); }
   drag = null;
 };
@@ -469,7 +469,7 @@ $('list').addEventListener('pointerdown', e => {   // drag a part onto the sheet
 
 /* ---------- Selected part ---------- */
 function side() {
-  const p = sel?.k === 'p' && part(sel.id), w = sel?.k === 'w'; $('props').hidden = !p && !w; if (!p && !w) return;
+  const p = sel?.k === 'p' && part(sel.id), w = sel?.k === 'w'; $('props').hidden = !p && !w; window.simSide?.(p || null); if (!p && !w) return;
   $('ptitle').textContent = w ? 'Wire' : (COMMON[p.k]?.t || (TAGS[p.k] ? 'Tag' : p.k.split(':')[1]));
   $('pedit').hidden = !!w; $('pturn').hidden = !!w; if (w) return;
   $('prefl').hidden = !!TAGS[p.k]; if (document.activeElement !== $('pref')) $('pref').value = p.ref; if (document.activeElement !== $('pval')) $('pval').value = p.v;
@@ -562,9 +562,9 @@ async function save(kind) {
 }
 function valid(d) {
   if (!d || !Array.isArray(d.parts) || !Array.isArray(d.wires) || typeof d.syms !== 'object') return null;
-  const parts = d.parts.filter(p => p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isInteger(p.id) && (TAGS[p.k] || Array.isArray(d.syms[p.k]?.p) && Array.isArray(d.syms[p.k]?.g))).map(p => ({ id: p.id, k: String(p.k), ref: String(p.ref ?? ''), v: String(p.v ?? ''), x: snap(p.x), y: snap(p.y), r: (p.r | 0) & 3, m: p.m ? 1 : 0, ...(Array.isArray(p.o) && p.o.length === 4 && p.o.every(Number.isFinite) ? { o: p.o } : {}) }));
+  const parts = d.parts.filter(p => p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isInteger(p.id) && (TAGS[p.k] || Array.isArray(d.syms[p.k]?.p) && Array.isArray(d.syms[p.k]?.g))).map(p => ({ id: p.id, k: String(p.k), ref: String(p.ref ?? ''), v: String(p.v ?? ''), x: snap(p.x), y: snap(p.y), ...(typeof p.s === 'string' && p.s ? { s: p.s.slice(0, 120) } : {}), r: (p.r | 0) & 3, m: p.m ? 1 : 0, ...(Array.isArray(p.o) && p.o.length === 4 && p.o.every(Number.isFinite) ? { o: p.o } : {}) }));
   const n = Object.fromEntries(parts.map(p => [p.id, (TAGS[p.k] || d.syms[p.k]).p.length])), ok = e => Array.isArray(e) && Number.isInteger(e[1]) && e[1] >= 0 && e[1] < n[e[0]];
-  return { name: String(d.name || 'My circuit').slice(0, 60), parts, wires: d.wires.filter(w => Number.isInteger(w?.id) && ok(w.a) && ok(w.b)).map(w => ({ id: w.id, a: [w.a[0], w.a[1]], b: [w.b[0], w.b[1]] })), syms: d.syms, view: d.view === 'pic' ? 'pic' : 'sch' };
+  return { name: String(d.name || 'My circuit').slice(0, 60), parts, wires: d.wires.filter(w => Number.isInteger(w?.id) && ok(w.a) && ok(w.b)).map(w => ({ id: w.id, a: [w.a[0], w.a[1]], b: [w.b[0], w.b[1]] })), syms: d.syms, ...(typeof d.models === 'string' ? { models: d.models.slice(0, 2e4) } : {}), view: d.view === 'pic' ? 'pic' : 'sch' };
 }
 
 /* ---------- From a parts list + connections to a clean drawing ---------- */
@@ -686,7 +686,14 @@ function layout(d, sig) {
 const READY = [
   { t: 'Temperature on a display', name: 'Temperature on a display', parts: [{ ref: 'U1', part: 'Module:ESP32_DevKit' }, { ref: 'U2', part: 'Module:DHT22' }, { ref: 'U3', part: 'Module:OLED_0.96_I2C' }, { ref: 'R1', part: 'Device:R', value: '10k' }, { ref: 'R2', part: 'Device:R', value: '330' }, { ref: 'D1', part: 'Device:LED', value: 'Red' }], nets: { GND: ['U1.GND', 'U2.GND', 'U3.GND', 'D1.K'], '+3V3': ['U1.3V3', 'U2.VCC', 'U3.VCC', 'R1.2'], DATA: ['U1.D4', 'U2.DATA', 'R1.1'], SDA: ['U1.D21', 'U3.SDA'], SCL: ['U1.D22', 'U3.SCL'], LED: ['U1.D18', 'R2.1'], LED_A: ['R2.2', 'D1.A'] } },
   { t: 'Distance alarm', name: 'Distance alarm', parts: [{ ref: 'A1', part: 'MCU_Module:Arduino_UNO_R3', value: 'Arduino Uno' }, { ref: 'U1', part: 'Module:HC-SR04' }, { ref: 'BZ1', part: 'Device:Buzzer', value: 'Active buzzer' }, { ref: 'R1', part: 'Device:R', value: '330' }, { ref: 'D1', part: 'Device:LED', value: 'Red' }], nets: { GND: ['A1.GND', 'U1.GND', 'BZ1.-', 'D1.K'], '+5V': ['A1.+5V', 'U1.VCC'], TRIG: ['A1.D9', 'U1.TRIG'], ECHO: ['A1.D10', 'U1.ECHO'], BUZZ: ['A1.D8', 'BZ1.+'], LED: ['A1.D7', 'R1.1'], LED_A: ['R1.2', 'D1.A'] } },
-  { t: 'Plant watering', name: 'Plant watering', parts: [{ ref: 'U1', part: 'Module:ESP32_DevKit' }, { ref: 'U2', part: 'Module:Soil_Moisture' }, { ref: 'K1', part: 'Module:Relay_Module_1CH', value: '5V relay' }, { ref: 'M1', part: 'Motor:Motor_DC', value: '12V pump' }, { ref: 'D1', part: 'Diode:1N4007' }], nets: { GND: ['U1.GND', 'U2.GND', 'K1.GND', 'M1.-', 'D1.A'], '+3V3': ['U1.3V3', 'U2.VCC'], '+5V': ['U1.VIN', 'K1.VCC'], '+12V': ['K1.COM'], SOIL: ['U2.AOUT', 'U1.D34'], PUMP: ['U1.D23', 'K1.IN'], MOTOR: ['K1.NO', 'M1.+', 'D1.K'] } }
+  { t: 'Plant watering', name: 'Plant watering', parts: [{ ref: 'U1', part: 'Module:ESP32_DevKit' }, { ref: 'U2', part: 'Module:Soil_Moisture' }, { ref: 'K1', part: 'Module:Relay_Module_1CH', value: '5V relay' }, { ref: 'M1', part: 'Motor:Motor_DC', value: '12V pump' }, { ref: 'D1', part: 'Diode:1N4007' }], nets: { GND: ['U1.GND', 'U2.GND', 'K1.GND', 'M1.-', 'D1.A'], '+3V3': ['U1.3V3', 'U2.VCC'], '+5V': ['U1.VIN', 'K1.VCC'], '+12V': ['K1.COM'], SOIL: ['U2.AOUT', 'U1.D34'], PUMP: ['U1.D23', 'K1.IN'], MOTOR: ['K1.NO', 'M1.+', 'D1.K'] } },
+  {"t":"LED and switch","name":"LED and switch","sim":1,"parts":[{"ref":"BT1","part":"Device:Battery","value":"9V"},{"ref":"SW1","part":"Switch:SW_SPST","value":"Switch"},{"ref":"R1","part":"Device:R","value":"470"},{"ref":"D1","part":"Device:LED","value":"Red"}],"nets":{"N1":["BT1.+","SW1.1"],"N2":["SW1.2","R1.1"],"N3":["R1.2","D1.A"],"GND":["BT1.-","D1.K"]}},
+  {"t":"555 blinking LED","name":"555 blinking LED","sim":1,"parts":[{"ref":"BT1","part":"Device:Battery","value":"9V"},{"ref":"U1","part":"Timer:NE555P","value":"NE555"},{"ref":"R1","part":"Device:R","value":"10k"},{"ref":"R2","part":"Device:R","value":"68k"},{"ref":"C1","part":"Device:C_Polarized","value":"10uF"},{"ref":"C2","part":"Device:C","value":"10nF"},{"ref":"R3","part":"Device:R","value":"470"},{"ref":"D1","part":"Device:LED","value":"Red"}],"nets":{"VCC":["BT1.+","U1.8","U1.4","R1.1"],"N1":["R1.2","R2.1","U1.7"],"N2":["R2.2","U1.6","U1.2","C1.1"],"N3":["U1.5","C2.1"],"N4":["U1.3","R3.1"],"N5":["R3.2","D1.A"],"GND":["BT1.-","U1.1","C1.2","C2.2","D1.K"]}},
+  {"t":"Low-pass filter","name":"Low-pass filter","sim":1,"parts":[{"ref":"V1","part":"Module:Signal_Source","value":"sine 1V 1kHz"},{"ref":"R1","part":"Device:R","value":"1k"},{"ref":"C1","part":"Device:C","value":"100nF"}],"nets":{"IN":["V1.+","R1.1"],"OUT":["R1.2","C1.1"],"GND":["V1.-","C1.2"]}},
+  {"t":"Transistor amplifier","name":"Transistor amplifier","sim":1,"parts":[{"ref":"BT1","part":"Device:Battery","value":"12V"},{"ref":"V1","part":"Module:Signal_Source","value":"sine 0.02V 1kHz"},{"ref":"C1","part":"Device:C_Polarized","value":"10uF"},{"ref":"R1","part":"Device:R","value":"47k"},{"ref":"R2","part":"Device:R","value":"10k"},{"ref":"Q1","part":"Transistor_BJT:BC547","value":"BC547"},{"ref":"R3","part":"Device:R","value":"2.2k"},{"ref":"R4","part":"Device:R","value":"470"}],"nets":{"VCC":["BT1.+","R1.1","R3.1"],"IN":["V1.+","C1.2"],"B":["C1.1","R1.2","R2.1","Q1.B"],"OUT":["R3.2","Q1.C"],"E":["Q1.E","R4.1"],"GND":["BT1.-","V1.-","R2.2","R4.2"]}},
+  {"t":"Op-amp amplifier x11","name":"Op-amp amplifier x11","sim":1,"parts":[{"ref":"BT1","part":"Device:Battery","value":"9V"},{"ref":"V1","part":"Module:Signal_Source","value":"sine 0.1V 1kHz +0.2V"},{"ref":"U1","part":"Amplifier_Operational:LM358","value":"LM358"},{"ref":"R1","part":"Device:R","value":"1k"},{"ref":"R2","part":"Device:R","value":"10k"}],"nets":{"VCC":["BT1.+","U1.8"],"IN":["V1.+","U1.3"],"FB":["U1.2","R1.1","R2.1"],"OUT":["U1.1","R2.2"],"GND":["BT1.-","V1.-","U1.4","R1.2"]}},
+  {"t":"AC to DC power supply","name":"AC to DC power supply","sim":1,"parts":[{"ref":"V1","part":"Module:Signal_Source","value":"sine 12V 50Hz"},{"ref":"D1","part":"Diode:1N4007","value":"1N4007"},{"ref":"C1","part":"Device:C_Polarized","value":"1000uF"},{"ref":"U1","part":"Regulator_Linear:LM7805_TO220","value":"LM7805"},{"ref":"R1","part":"Device:R","value":"100 2W"}],"nets":{"AC":["V1.+","D1.A"],"DC":["D1.K","C1.1","U1.VI"],"OUT":["U1.VO","R1.1"],"GND":["V1.-","C1.2","U1.GND","R1.2"]}},
+  {"t":"Motor with MOSFET","name":"Motor with MOSFET","sim":1,"parts":[{"ref":"BT1","part":"Device:Battery","value":"12V"},{"ref":"V1","part":"Module:Signal_Source","value":"square 5V 1kHz"},{"ref":"R1","part":"Device:R","value":"100"},{"ref":"Q1","part":"Transistor_FET:IRLZ44N","value":"IRLZ44N"},{"ref":"M1","part":"Motor:Motor_DC","value":"12V motor"},{"ref":"D1","part":"Diode:1N5819","value":"1N5819"}],"nets":{"VCC":["BT1.+","M1.+","D1.K"],"IN":["V1.+","R1.1"],"G":["R1.2","Q1.G"],"D":["Q1.D","M1.-","D1.A"],"GND":["BT1.-","V1.-","Q1.S"]}}
 ];
 async function load(spec, old) { const { d, lost } = await build(spec, old); if (!d.parts.length) return { lost, empty: 1 }; if (doc.parts.length) keep(); doc = d; sel = null; done(); fit(); return { lost }; }
 
@@ -758,7 +765,7 @@ on('bCode', () => { open('Code for your board', '<pre id="codeBox"></pre><button
 $('db').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { $('dlg').close(); save(b.dataset.f); } }); on('dx', () => $('dlg').close());
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
 $('pname').addEventListener('change', () => { keep(); doc.name = $('pname').value.trim().slice(0, 60) || 'My circuit'; done(); });
-$('ready').innerHTML = READY.map((r, i) => `<button data-i="${i}">${r.t}</button>`).join('');
+$('ready').innerHTML = [0, 1].map(k => (k ? '<h3>To try in the simulator</h3>' : '') + READY.map((r, i) => !!r.sim == k ? `<button data-i="${i}">${r.t}</button>` : '').join('')).join('');
 $('ready').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { code = ''; $('note').hidden = true; $('bCode').hidden = true; load(READY[b.dataset.i]); if (innerWidth < 900) { tab('sheet'); fit(); } } });
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); });
 $('idea').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask(); });
@@ -786,5 +793,6 @@ window.sendInfo = () => {
   const b = bom();
   return { tool: 'Circuit', title: doc.name, needs: ['Build it', 'Make a PCB', 'Check my circuit', 'Other'], lines: ['Project: ' + doc.name, 'Parts: ' + b.reduce((n, r) => n + r.n, 0), ...b.map(r => `${r.n} x ${r.t}${r.v && r.v !== r.t ? ' (' + r.v + ')' : ''}`)], hint: 'Circuit file: please see the attached PDF.', how: 'Your circuit PDF downloads now. Please add it to the email, then press Send.', file: () => save('pdf') };
 };
+window.circuitApp = { $, esc, rawSym, pinsOf, box, real, keep, done, fit, open, say, tab, get doc() { return doc; }, get nets() { return nets; }, get paths() { return paths; }, get view() { return view; }, get sel() { return sel; }, about: k => INDEX?.find(r => r[1] + ':' + r[0] === k)?.[3] || COMMON[k]?.t || '', words: k => INDEX?.find(r => r[1] + ':' + r[0] === k)?.[4] || '' };
 window.circuitTest = { INDEXN: () => INDEX.length, setView, picSym, build, load, READY, check, pdf, svgFile, search, getSym, get doc() { return doc; }, get paths() { return paths; }, addPart, connect, index, route, COMMON: () => COMMON };
 }
